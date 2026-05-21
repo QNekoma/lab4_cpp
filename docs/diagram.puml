@@ -1,0 +1,63 @@
+@startuml chess_hierarchy
+skinparam classAttributeIconSize 0
+
+abstract class ChessPiece {
+  - m_color : Color
+  - m_x : int
+  - m_y : int
+  - m_name : string
+  + {static} whiteCount : int
+  + {static} blackCount : int
+  + {abstract} canMoveTo(x, y) : bool
+  + {abstract} getSymbol() : char
+  + getPieceName() : string
+  + moveTo(x, y) : void
+  + {static} validateBoardState(board) : bool
+  + {static} resetCounters() : void
+}
+
+class SlidingPiece {
+  - m_boardContext
+  + getSlideDescription() : string
+  + setBoardContext(board) : void
+}
+
+class JumpingPiece {
+  + getJumpDistance() : int
+  + getPieceName() : string
+}
+
+interface CombinedPiece {
+  + {abstract} canSlideStraight() : bool
+  + {abstract} canSlideDiagonal() : bool
+  + getMovementType() : const char*
+}
+
+class Rook
+class Bishop
+class Queen
+class Knight
+class King
+class Pawn
+
+enum Color {
+  White
+  Black
+}
+
+ChessPiece <|-- SlidingPiece
+ChessPiece <|-- JumpingPiece
+ChessPiece <|-- Pawn
+SlidingPiece <|-- Rook
+SlidingPiece <|-- Bishop
+SlidingPiece <|-- Queen
+SlidingPiece <|-- King
+JumpingPiece <|-- Knight
+CombinedPiece <|.. Queen
+
+note right of Queen
+  Множественное наследование:
+  SlidingPiece + CombinedPiece
+end note
+
+@enduml
